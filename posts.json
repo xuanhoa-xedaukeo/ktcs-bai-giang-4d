@@ -1,21 +1,17 @@
-﻿[
+[
+    {
+        "title":  "TỰ ĐỘNG HÓA BÁN XE ĐẦU KÉO - SÁCH LẬT 4D (XUÂN HOÀ xAI)",
+        "date":  "2026-12-29-2012",
+        "path":  "posts/2026-12-29-2012/"
+    },
     {
         "title":  "QUẢN TRỊ CẢM XÚC - CHUYỂN HÓA RÁC TÂM TRÍ THÀNH ĐÓA HOA TỰ TẠI",
         "date":  "2026-11-14-2348",
         "path":  "posts/2026-11-14-2348/"
     },
     {
-        "value":  [
-                      {
-                          "title":  "QUẢN TRỊ CẢM XÚC - CHUYỂN HÓA RÁC TÂM TRÍ THÀNH ĐÓA HOA TỰ TẠI",
-                          "date":  "2026-11-14-2336",
-                          "path":  "posts/2026-11-14-2336/"
-                      },
-                      {
-                          "value":  "",
-                          "Count":  1
-                      }
-                  ],
-        "Count":  2
+        "title":  "QUẢN TRỊ CẢM XÚC - CHUYỂN HÓA RÁC TÂM TRÍ THÀNH ĐÓA HOA TỰ TẠI",
+        "date":  "2026-11-14-2336",
+        "path":  "posts/2026-11-14-2336/"
     }
 ]

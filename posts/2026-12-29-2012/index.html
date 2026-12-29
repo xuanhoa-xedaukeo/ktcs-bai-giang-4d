@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sách Lật 4D | Tự Động Hóa Bán Xe Đầu Kéo — Xuân Hoà xAI</title>
+  <style>
+    :root {
+      --bg-a: #e0f2fe;
+      --bg-b: #fef3c7;
+      --bg-c: #dcfce7;
+      --paper: #fffdf8;
+      --paper-edge: #f1e9da;
+      --ink: #1e293b;
+      --muted: #475569;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --indigo: #4f46e5;
+      --shadow-book: 0 28px 65px rgba(15, 23, 42, 0.22), 0 8px 20px rgba(2, 132, 199, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(125, 211, 252, 0.75) 0%, transparent 44%),
+        radial-gradient(circle at 80% 85%, rgba(167, 243, 208, 0.65) 0%, transparent 42%),
+        linear-gradient(135deg, #f0f9ff 0%, #fffbeb 52%, #ecfdf5 100%);
+      overflow-x: hidden;
+    }
+
+    /* Animated bright ambient orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #fde68a; top: -60px; left: -60px; }
+    .orb-2 { width: 360px; height: 360px; background: #7dd3fc; bottom: -80px; right: -50px; animation-delay: -5s; }
+    .orb-3 { width: 240px; height: 240px; background: #6ee7b7; top: 48%; left: 6%; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+    }
+
+    .pill-btn.amber.active {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
+    }
+
+    .pill-btn.emerald.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Progress Dots */
+    .progress-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+      border: 1px solid rgba(203, 213, 225, 0.8);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #f97316, #f59e0b, #10b981, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-counter {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* 4D BOOK STAGE */
+    .book-stage {
+      perspective: 2200px;
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0 8px;
+    }
+
+    .book-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1140px;
+      min-height: 550px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(90deg, #d6cbb8 0%, #f5efe3 3%, #fffdf8 5%, #fffdf8 95%, #f5efe3 97%, #d6cbb8 100%);
+      box-shadow:
+        var(--shadow-book),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 6px rgba(255, 255, 255, 0.72);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+
+    /* Stacked page thickness edges */
+    .book-shell::before,
+    .book-shell::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 14px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .book-shell::before {
+      left: -8px;
+      background: repeating-linear-gradient(90deg, #fffaf0 0px, #fffaf0 2px, #e2d5be 2px, #e2d5be 3px);
+      box-shadow: -3px 6px 14px rgba(15, 23, 42, 0.14);
+    }
+    .book-shell::after {
+      right: -8px;
+      background: repeating-linear-gradient(90deg, #e2d5be 0px, #e2d5be 1px, #fffaf0 1px, #fffaf0 3px);
+      box-shadow: 3px 6px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Spine crease in the middle on wide screens */
+    .book-spine {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .book-spine {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 44%;
+        width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg,
+          rgba(15, 23, 42, 0) 0%,
+          rgba(15, 23, 42, 0.06) 40%,
+          rgba(15, 23, 42, 0.11) 50%,
+          rgba(15, 23, 42, 0.05) 60%,
+          rgba(15, 23, 42, 0) 100%);
+        pointer-events: none;
+        z-index: 4;
+      }
+    }
+
+    /* Current visible page spread */
+    .book-page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 550px;
+      padding: 24px 26px 22px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 253, 248, 0.98) 100%);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      transform-origin: center center;
+    }
+
+    @media (min-width: 900px) {
+      .book-page {
+        grid-template-columns: 44% 1fr;
+        gap: 28px;
+        padding: 28px 32px 24px;
+      }
+    }
+
+    /* 4D Turning Overlay Leaf */
+    .turn-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      background:
+        linear-gradient(105deg, rgba(255, 255, 255, 0.96) 0%, #fffaf0 42%, #f1e6d2 78%, #e2d4bc 100%);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.28);
+    }
+
+    .turn-leaf::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 48%, rgba(15, 23, 42, 0.14) 100%);
+    }
+
+    .turn-leaf.flip-next {
+      transform-origin: left center;
+      animation: pageFlipNext 0.72s cubic-bezier(0.28, 0.85, 0.32, 1) forwards;
+    }
+
+    .turn-leaf.flip-prev {
+      transform-origin: right center;
+      animation: pageFlipPrev 0.72s cubic-bezier(0.28, 0.85, 0.32, 1) forwards;
+    }
+
+    @keyframes pageFlipNext {
+      0% { opacity: 0.96; transform: rotateY(0deg) skewY(0deg) translateZ(16px); }
+      45% { opacity: 1; transform: rotateY(-88deg) skewY(-2.5deg) translateZ(70px); }
+      100% { opacity: 0; transform: rotateY(-175deg) skewY(0deg) translateZ(10px); }
+    }
+
+    @keyframes pageFlipPrev {
+      0% { opacity: 0.96; transform: rotateY(0deg) skewY(0deg) translateZ(16px); }
+      45% { opacity: 1; transform: rotateY(88deg) skewY(2.5deg) translateZ(70px); }
+      100% { opacity: 0; transform: rotateY(175deg) skewY(0deg) translateZ(10px); }
+    }
+
+    .book-page.enter-next {
+      animation: contentRevealNext 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-page.enter-prev {
+      animation: contentRevealPrev 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes contentRevealNext {
+      0% { opacity: 0.35; transform: translateX(18px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes contentRevealPrev {
+      0% { opacity: 0.35; transform: translateX(-18px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Left side: Story, SVG, State Bridge */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #e0f2fe, #fef3c7);
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .slide-title {
+      font-size: clamp(1.32rem, 2.2vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.22;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .visual-box {
+      border-radius: 18px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 52%, #ecfdf5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 162px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      max-width: 390px;
+      height: 146px;
+      display: block;
+    }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullets li {
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0ea5e9;
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .bullets li strong {
+      color: #0f172a;
+    }
+
+    /* State Transformation Bridge */
+    .state-bridge {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff7ed 0%, #f0fdf4 100%);
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .state-box {
+      font-size: 0.81rem;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 7px 9px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .state-old {
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    .state-new {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .bridge-verb {
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+    }
+
+    /* Right side: 4 Interactive 3D Flip Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cards-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cards-heading {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0369a1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flip-all-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .flip-all-btn:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    @media (min-width: 560px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .flip-card {
+      perspective: 1100px;
+      min-height: 158px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 158px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.25, 0.85, 0.3, 1.15);
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      border: 1.5px solid transparent;
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, #fff1f2 0%, #fff7ed 100%);
+      border-color: #fecdd3;
+    }
+
+    .flip-back {
+      background: linear-gradient(155deg, #ecfdf5 0%, #e0f2fe 100%);
+      border-color: #6ee7b7;
+      transform: rotateY(180deg);
+    }
+
+    .face-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .flip-front .face-badge {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    .flip-back .face-badge {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .face-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    .face-text {
+      font-size: 0.87rem;
+      line-height: 1.44;
+      color: #334155;
+      margin-top: 6px;
+      flex: 1;
+    }
+
+    .face-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 8px;
+      opacity: 0.78;
+    }
+
+    .flip-front .face-hint { color: #c2410c; }
+    .flip-back .face-hint { color: #0369a1; }
+
+    /* Optional quick prompt copy box on page 8 */
+    .quick-action {
+      background: linear-gradient(135deg, #fef3c7, #e0f2fe);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-action-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Navigation + Teleprompter Deck */
+    .dock {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.3);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select.voice-select {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      max-width: 210px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 2px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: #fff;
+      color: #0284c7;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Teleprompter */
+    .teleprompter {
+      background: linear-gradient(135deg, #f8fafc 0%, #fffbeb 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .tele-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ea580c;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tele-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .tele-dot.speaking {
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      animation: pulseDot 1s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .tele-sentence {
+      transition: all 0.25s ease;
+      padding: 1px 3px;
+      border-radius: 6px;
+    }
+
+    .tele-sentence.active {
+      background: #fef08a;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot-btn.active {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">XH</div>
+        <div>
+          <div class="brand-title">Sách Lật 4D • Tự Động Hóa Bán Xe Đầu Kéo</div>
+          <div class="brand-sub">Xuân Hoà xe đầu kéo • Mỹ Phước - Tân Vạn, Dĩ An • 0978.244.969</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button class="pill-btn amber" id="btnSpeak" type="button">🎙️ Đọc trang này</button>
+        <button class="pill-btn emerald" id="btnAutoPlay" type="button">▶ Tự đọc &amp; lật</button>
+        <button class="pill-btn" id="btnMusic" type="button">🎵 Nhạc 432Hz: Tắt</button>
+        <button class="pill-btn" id="btnSfx" type="button">🔔 SFX: Bật</button>
+      </div>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="page-counter" id="pageCounter">Trang 1 / 8</div>
+    </div>
+
+    <main class="book-stage" id="bookStage">
+      <div class="book-shell" id="bookShell">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="turn-leaf" id="turnLeaf" aria-hidden="true"></div>
+
+        <article class="book-page" id="bookPage">
+          <div class="left-col">
+            <span class="tag-chip" id="slideTag"></span>
+            <h1 class="slide-title" id="slideTitle"></h1>
+
+            <div class="visual-box" id="visualBox"></div>
+
+            <ul class="bullets" id="bulletsList"></ul>
+
+            <div class="state-bridge">
+              <div class="state-box state-old" id="stateOld"></div>
+              <div class="bridge-verb" id="bridgeVerb"></div>
+              <div class="state-box state-new" id="stateNew"></div>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <div class="cards-header">
+              <div class="cards-heading">🃏 Bộ 4 Thẻ Bài Lật 3D (chạm để lật từng thẻ)</div>
+              <button class="flip-all-btn" id="btnFlipAll" type="button">Lật cả 4 thẻ</button>
+            </div>
+            <div class="cards-grid" id="cardsGrid"></div>
+
+            <div class="quick-action hidden" id="quickActionBox">
+              <div class="quick-action-text">Sẵn sàng dùng cho chiếc xe tiếp theo? Chép nhanh khung lệnh điền tên xe mới.</div>
+              <button class="copy-btn" id="btnCopyTemplate" type="button">📋 Chép mẫu lệnh mới</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <section class="dock">
+      <div class="dock-top">
+        <div class="nav-btns">
+          <button class="nav-btn" id="btnPrev" type="button">← Lật trước</button>
+          <button class="nav-btn primary" id="btnNext" type="button">Lật tiếp →</button>
+        </div>
+
+        <div class="page-dots" id="pageDots"></div>
+
+        <div class="voice-controls">
+          <select class="voice-select" id="voiceSelect" title="Chọn giọng đọc"></select>
+          <div class="speed-group" aria-label="Tốc độ giọng đọc">
+            <button class="speed-btn" data-rate="0.82" type="button">0.8x</button>
+            <button class="speed-btn active" data-rate="0.94" type="button">Ấm 0.94x</button>
+            <button class="speed-btn" data-rate="1.05" type="button">1.05x</button>
+            <button class="speed-btn" data-rate="1.2" type="button">1.2x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="teleprompter">
+        <div class="tele-label">
+          <span class="tele-dot" id="teleDot"></span>
+          <span id="teleStatus">Lời giảng Teleprompter (bấm Space hoặc nút Đọc trang này)</span>
+        </div>
+        <div id="teleText"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 1,
+        tag: "📘 PHẦN MỞ ĐẦU • XUÂN HOÀ xAI",
+        title: "01. Tự Động Hóa Bán Xe Đầu Kéo Trong 5 Phút",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#facc15"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.72"/>
+            <circle cx="72" cy="70" r="36" fill="url(#g2)" opacity="0.22"/>
+            <rect x="34" y="54" width="66" height="36" rx="8" fill="#f97316"/>
+            <rect x="100" y="64" width="26" height="26" rx="5" fill="#fb923c"/>
+            <circle cx="54" cy="94" r="10" fill="#1e293b"/>
+            <circle cx="54" cy="94" r="4" fill="#e2e8f0"/>
+            <circle cx="110" cy="94" r="10" fill="#1e293b"/>
+            <circle cx="110" cy="94" r="4" fill="#e2e8f0"/>
+            <path d="M138 70 L176 70" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="172,60 192,70 172,80" fill="#0284c7"/>
+            <rect x="200" y="34" width="150" height="72" rx="14" fill="url(#g1)"/>
+            <text x="275" y="63" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">5 BƯỚC TỰ ĐỘNG</text>
+            <text x="275" y="84" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="700">TXT • HTML • MD • JSON</text>
+            <circle cx="222" cy="95" r="4" fill="#fff"/>
+            <circle cx="248" cy="95" r="4" fill="#fff"/>
+            <circle cx="275" cy="95" r="4" fill="#fff"/>
+            <circle cx="302" cy="95" r="4" fill="#fff"/>
+            <circle cx="328" cy="95" r="4" fill="#fff"/>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Mục tiêu bài giảng:</strong> Hiểu rõ cách biến một chiếc xe mới về bãi thành trọn bộ tài liệu bán hàng chuyên nghiệp chỉ bằng một câu lệnh.",
+          "<strong>Lưu trữ gọn gàng:</strong> Tất cả tệp đều tự động gom vào thư mục <strong>Desktop\\Antigravity_Workspace\\Ban_Xe_Moi_Ve_Bai</strong>.",
+          "<strong>Giữ trọn chữ tín:</strong> Văn nói bình dân, thật thà đúng tình trạng xe mộc tại bãi."
+        ],
+        stateOld: "Làm tay rời rạc, mất cả buổi",
+        bridgeVerb: "CHUYỂN HÓA",
+        stateNew: "Trọn gói 5 tệp chuẩn trong vài phút",
+        flipCards: [
+          {
+            frontTitle: "Nghĩ rằng AI phức tạp",
+            frontText: "Cho rằng tự động hóa chỉ dành cho lập trình viên chuyên nghiệp.",
+            backTitle: "Chỉ cần điền thông tin thật",
+            backText: "Anh em chỉ cần gửi tên xe, đời xe và tình trạng thật ngoài bãi."
+          },
+          {
+            frontTitle: "Mỗi lần bán lại soạn lại",
+            frontText: "Copy bài cũ dễ sót số điện thoại, sai địa chỉ hoặc thiếu pháp lý.",
+            backTitle: "Một quy trình lặp lại chuẩn",
+            backText: "Khung mẫu khóa sẵn thương hiệu Xuân Hoà xe đầu kéo mọi lần chạy."
+          },
+          {
+            frontTitle: "Sợ khách đọc không hiểu",
+            frontText: "Lo bài viết do máy soạn bị cứng nhắc, hoa mỹ quá đà.",
+            backTitle: "Giọng văn bình dân, thật thà",
+            backText: "Viết đúng văn nói anh em ngành xe, dễ đọc, dễ quay, dễ chốt."
+          },
+          {
+            frontTitle: "Làm đơn lẻ mệt mỏi",
+            frontText: "Tự lo từ web, bài đăng, kịch bản quay đến tin nhắn trả lời.",
+            backTitle: "Trợ lý AI lo phần nặng",
+            backText: "Anh em dành thời gian tiếp khách thật tại bãi Mỹ Phước - Tân Vạn."
+          }
+        ],
+        script: "Chào mừng anh em đến với cuốn sách lật bốn chiều hướng dẫn tự động hóa bán hàng xe đầu kéo cùng Google Antigravity. Thay vì mỗi lần có xe mới về bãi lại phải ngồi gõ từng bài Facebook, soạn từng tin nhắn Zalo rồi nghĩ kịch bản quay video mất cả buổi, hôm nay chúng ta sẽ đi qua năm bước rất dễ hiểu. Chỉ cần anh em đưa đúng thông tin thật của chiếc xe, hệ thống sẽ tự động gom vào một thư mục trên màn hình máy tính và xuất ra trọn bộ công cụ bán hàng gọn đẹp, giữ trọn chất thật thà của Xuân Hoà xe đầu kéo."
+      },
+      {
+        id: 2,
+        tag: "🏷️ NỀN TẢNG • QUY TẮC THƯƠNG HIỆU",
+        title: "02. Một Chuẩn Thương Hiệu — Trăm Lần Nhất Quán",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <rect x="26" y="24" width="160" height="92" rx="14" fill="#0284c7"/>
+            <text x="106" y="54" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">CHỮ KÝ CHUẨN</text>
+            <text x="106" y="75" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="900">Xuân Hoà xe đầu kéo</text>
+            <text x="106" y="96" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">0978.244.969</text>
+            <rect x="202" y="24" width="152" height="42" rx="11" fill="#10b981"/>
+            <text x="278" y="49" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">Xuất HĐ • Bao rút HS gốc</text>
+            <rect x="202" y="74" width="152" height="42" rx="11" fill="#f97316"/>
+            <text x="278" y="99" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">Ảnh thật • KHÔNG ghi giá</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Thông tin cố định:</strong> Xuân Hoà xe đầu kéo | Đường Mỹ Phước - Tân Vạn, Dĩ An, Bình Dương | <strong>0978.244.969</strong> | <strong>xuanhoaxedaukeo.life</strong>.",
+          "<strong>Pháp lý nhấn mạnh:</strong> Luôn ghi rõ <strong>xe công ty xuất hoá đơn, bao rút hồ sơ gốc</strong> để khách yên tâm tuyệt đối.",
+          "<strong>Nguyên tắc ảnh sản phẩm:</strong> Chỉ dùng ảnh chụp thật tại bãi và <strong>tuyệt đối không ghi giá tiền lên ảnh</strong>."
+        ],
+        stateOld: "Mỗi bài một kiểu thông tin",
+        bridgeVerb: "CHUẨN HÓA",
+        stateNew: "Uy tín đồng nhất ở mọi kênh",
+        flipCards: [
+          {
+            frontTitle: "Ghi giá thẳng lên ảnh",
+            frontText: "Dễ mất cơ hội tư vấn trực tiếp và khó linh hoạt khi thương lượng.",
+            backTitle: "Giữ ảnh thật sạch đẹp",
+            backText: "Chỉ chụp thật tại bãi, mời khách gọi hoặc nhắn Zalo báo giá tốt."
+          },
+          {
+            frontTitle: "Nói chung chung về giấy tờ",
+            frontText: "Khách mua xe lớn rất ngại hồ sơ rườm rà, thiếu minh bạch.",
+            backTitle: "Khẳng định pháp lý rõ",
+            backText: "Nhắc nhất quán: xe công ty xuất hoá đơn, bao rút hồ sơ gốc."
+          },
+          {
+            frontTitle: "Quên địa chỉ bãi xe",
+            frontText: "Khách thiện chí muốn chạy tới xem ngay nhưng không biết đường.",
+            backTitle: "Gắn sẵn điểm hẹn rõ ràng",
+            backText: "Mỹ Phước - Tân Vạn, Dĩ An, Bình Dương kèm nút chỉ đường."
+          },
+          {
+            frontTitle: "Quảng cáo quá sự thật",
+            frontText: "Tô hồng xe mộc dễ làm mất lòng tin khi khách tới bãi kiểm tra.",
+            backTitle: "Thật thà ngay từ câu đầu",
+            backText: "Xe mộc chưa dọn cứ nói rõ để anh em về tự dọn theo ý mình."
+          }
+        ],
+        script: "Trước khi làm bất kỳ file nào, quy tắc thương hiệu phải được khóa thật chặt. Dù là trang web gửi Zalo, bài đăng Facebook hay video quay tại bãi, tất cả đều mang chữ ký Xuân Hoà xe đầu kéo, địa chỉ đường Mỹ Phước Tân Vạn, Dĩ An, Bình Dương, hotline không chín bảy tám hai bốn bốn chín sáu chín và website xuanhoaxedaukeo chấm life. Đặc biệt, luôn nhấn mạnh pháp lý xe công ty xuất hoá đơn, bao rút hồ sơ gốc, và giữ đúng nguyên tắc vàng là chỉ dùng ảnh chụp thật tại bãi, tuyệt đối không ghi giá tiền lên ảnh."
+      },
+      {
+        id: 3,
+        tag: "📂 BƯỚC 1 • LƯU THÔNG TIN GỐC",
+        title: "03. File Gốc thong_tin_xe_goc.txt — Nguồn Dữ Liệu Sạch",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <rect x="34" y="22" width="110" height="96" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="89" y="47" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">UTF-8 TXT</text>
+            <line x1="50" y1="62" x2="128" y2="62" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="76" x2="118" y2="76" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="90" x2="124" y2="90" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+            <path d="M154 70 L206 38 M154 70 L206 70 M154 70 L206 102" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+            <rect x="210" y="24" width="136" height="26" rx="8" fill="#0ea5e9"/>
+            <text x="278" y="41" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">index.html</text>
+            <rect x="210" y="57" width="136" height="26" rx="8" fill="#10b981"/>
+            <text x="278" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">bo_noi_dung_ban_xe.md</text>
+            <rect x="210" y="90" width="136" height="26" rx="8" fill="#f97316"/>
+            <text x="278" y="107" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">kich_ban_video_v88.json</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Ghi đúng 5 mục cốt lõi:</strong> Tên xe/loại xe, đời xe, tình trạng thật tại bãi, pháp lý và đường dẫn thư mục ảnh thật.",
+          "<strong>Mã hóa UTF-8:</strong> Đảm bảo tiếng Việt có dấu mở trên Windows, điện thoại hay phần mềm nào cũng không bao giờ lỗi font.",
+          "<strong>Làm gốc cho cả bộ:</strong> Khi thông tin gốc chuẩn, tất cả các tệp phía sau sẽ tự động khớp nhau trăm phần trăm."
+        ],
+        stateOld: "Ghi nhớ rời rạc trong đầu",
+        bridgeVerb: "GHI CHÉP",
+        stateNew: "Một file gốc UTF-8 dùng mãi",
+        flipCards: [
+          {
+            frontTitle: "Nhắn tin lộn xộn qua Zalo",
+            frontText: "Vài hôm sau tìm lại thông tin chiếc xe phải kéo tin nhắn rất lâu.",
+            backTitle: "Lưu gọn trong thư mục xe",
+            backText: "Mỗi chiếc xe có một thư mục riêng kèm file anh_that rõ ràng."
+          },
+          {
+            frontTitle: "Để AI tự đoán thông số",
+            frontText: "Nếu bỏ trống mà ép AI bịa ra sẽ sai sự thật về chiếc xe.",
+            backTitle: "Trung thực đúng dữ liệu thật",
+            backText: "Chưa có tên xe thì giữ khung chờ mẫu, tuyệt đối không bịa."
+          },
+          {
+            frontTitle: "Dễ lỗi font tiếng Việt",
+            frontText: "Lưu sai bảng mã khiến dấu tiếng Việt biến thành ký tự lạ.",
+            backTitle: "Chuẩn hóa UTF-8 ngay từ đầu",
+            backText: "Hiển thị sắc nét trên mọi trình duyệt và công cụ AI."
+          },
+          {
+            frontTitle: "Đổi xe phải làm từ số không",
+            frontText: "Chiếc tiếp theo lại phải xây lại cả quy trình bán hàng.",
+            backTitle: "Chỉ cần sửa phần đầu vào",
+            backText: "Thay tên xe, đời xe và tình trạng mới là chạy trọn bộ lại ngay."
+          }
+        ],
+        script: "Bước một là lưu lại toàn bộ thông tin gốc của chiếc xe vào file thông tin xe gốc chấm tê ích tê bằng bảng mã UTF tám. File này giống như bộ khung gốc của cả chiến dịch bán hàng. Chúng ta chỉ cần ghi rõ tên xe, đời xe, tình trạng thực tế tại bãi, pháp lý xuất hoá đơn bao rút hồ sơ gốc và đường dẫn thư mục ảnh thật. Khi gốc đã sạch và thật thà, toàn bộ trang web, bài viết và kịch bản video phía sau sẽ luôn đồng bộ và không bao giờ sai lệch."
+      },
+      {
+        id: 4,
+        tag: "📱 BƯỚC 2 • TRANG WEB GỬI ZALO",
+        title: "04. Trang Web 1 Tệp index.html — Đẹp Gọn Trên Điện Thoại",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <rect x="44" y="18" width="96" height="104" rx="14" fill="#0f172a"/>
+            <rect x="50" y="26" width="84" height="84" rx="8" fill="#f8fafc"/>
+            <rect x="54" y="30" width="76" height="16" rx="4" fill="#0284c7"/>
+            <rect x="54" y="50" width="36" height="24" rx="4" fill="#bae6fd"/>
+            <rect x="94" y="50" width="36" height="24" rx="4" fill="#fed7aa"/>
+            <rect x="54" y="80" width="36" height="18" rx="6" fill="#f97316"/>
+            <rect x="94" y="80" width="36" height="18" rx="6" fill="#0068ff"/>
+            <rect x="172" y="26" width="176" height="24" rx="8" fill="#e0f2fe"/>
+            <text x="260" y="42" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">Không cần server ngoài</text>
+            <rect x="172" y="58" width="176" height="24" rx="8" fill="#dcfce7"/>
+            <text x="260" y="74" text-anchor="middle" fill="#047857" font-size="11" font-weight="800">Khung chọn ảnh thật tại bãi</text>
+            <rect x="172" y="90" width="176" height="24" rx="8" fill="#ffedd5"/>
+            <text x="260" y="106" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800">Nút Gọi &amp; Zalo báo giá</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Tất cả trong 1 tệp:</strong> Tích hợp sẵn HTML, CSS và JavaScript nên mở trực tiếp trên máy tính hay điện thoại đều chạy mượt.",
+          "<strong>Tối ưu chốt khách Zalo:</strong> Thanh nút bấm cố định dưới màn hình điện thoại gồm <strong>Gọi ngay 0978.244.969</strong> và <strong>Nhắn Zalo báo giá</strong>.",
+          "<strong>Trưng bày ảnh thật:</strong> Tích hợp sẵn ô chọn ảnh chụp tại bãi để xem trước và phóng lớn mà không ghi giá tiền."
+        ],
+        stateOld: "Gửi hàng chục ảnh rời rạc",
+        bridgeVerb: "ĐÓNG GÓI",
+        stateNew: "Một trang web gọn đẹp chuyên nghiệp",
+        flipCards: [
+          {
+            frontTitle: "Gửi ảnh lẻ dễ bị trôi",
+            frontText: "Khách lướt Zalo xem rời rạc không nắm hết thông tin và pháp lý.",
+            backTitle: "Gói gọn trong 1 đường dẫn",
+            backText: "Mở ra thấy đủ tên xe, tình trạng thật, ảnh bãi và địa chỉ."
+          },
+          {
+            frontTitle: "Sợ phải thuê hosting phức tạp",
+            frontText: "Nghĩ làm web bán xe phải tốn tiền duy trì máy chủ hàng tháng.",
+            backTitle: "File đơn mở là chạy ngay",
+            backText: "Không cần server ngoài, vẫn đẹp sắc nét trên mọi màn hình."
+          },
+          {
+            frontTitle: "Khách xem xong khó liên hệ",
+            frontText: "Phải quay lại màn hình chat mới tìm được số điện thoại để gọi.",
+            backTitle: "Nút gọi & Zalo luôn sẵn",
+            backText: "Chạm một lần là gọi thẳng 0978.244.969 hoặc mở Zalo."
+          },
+          {
+            frontTitle: "Khó kiểm tra ảnh trước khi đăng",
+            frontText: "Phải chèn mã ảnh thủ công rất mất công cho người mới.",
+            backTitle: "Chọn ảnh xem trước trực tiếp",
+            backText: "Bấm dấu cộng chọn nhiều ảnh thật từ máy tính là lên khung ngay."
+          }
+        ],
+        script: "Bước hai là dựng một trang web giới thiệu xe gói gọn trong đúng một tệp index chấm HTML. Trang này không cần thuê máy chủ bên ngoài, gửi cho khách qua Zalo mở bằng điện thoại cực kỳ gọn và đẹp. Trên trang có đầy đủ tên xe, đời xe, tình trạng thật tại bãi, cam kết pháp lý xuất hoá đơn bao rút hồ sơ gốc, khung gắn ảnh thật không ghi giá, địa chỉ bãi Mỹ Phước Tân Vạn, và hai nút bấm nổi bật là gọi ngay không chín bảy tám hai bốn bốn chín sáu chín cùng nhắn Zalo báo giá."
+      },
+      {
+        id: 5,
+        tag: "✍️ BƯỚC 3 • NỘI DUNG ĐA KÊNH",
+        title: "05. Bộ 4 Nội Dung Bán Xe Trong bo_noi_dung_ban_xe.md",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <rect x="24" y="24" width="158" height="40" rx="10" fill="#0284c7"/>
+            <text x="103" y="49" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">1. Bài đăng Facebook</text>
+            <rect x="198" y="24" width="158" height="40" rx="10" fill="#0068ff"/>
+            <text x="277" y="49" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">2. Bản Zalo &lt; 10 dòng</text>
+            <rect x="24" y="76" width="158" height="40" rx="10" fill="#f97316"/>
+            <text x="103" y="101" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">3. Kịch bản quay 60-90s</text>
+            <rect x="198" y="76" width="158" height="40" rx="10" fill="#10b981"/>
+            <text x="277" y="101" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">4. 3 mẫu trả lời giá</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Facebook &amp; Zalo:</strong> Một bài đầy đủ tạo niềm tin cho Facebook và một bản ngắn dưới 10 dòng dễ lướt cho nhóm Zalo.",
+          "<strong>Kịch bản quay walkaround:</strong> Dẫn rõ thứ tự từ đầu cabin, máy móc, lốp sát-xi đến giấy tờ và lời chốt gọi điện.",
+          "<strong>3 mẫu nhắn trả lời giá:</strong> Điềm đạm lịch sự, thân thiện mời tới bãi uống nước, và siêu ngắn xin số Zalo gửi video."
+        ],
+        stateOld: "Bí ý tưởng khi đăng & nhắn khách",
+        bridgeVerb: "CHUẨN BỊ SẴN",
+        stateNew: "4 bộ nội dung copy dùng ngay",
+        flipCards: [
+          {
+            frontTitle: "Đăng bài dài dòng giống nhau",
+            frontText: "Dùng bài Facebook dài để gửi nhóm Zalo khiến khách lười đọc.",
+            backTitle: "Tách đúng kênh khách xem",
+            backText: "Facebook kể kỹ thật thà, còn Zalo cô đọng gọn dưới mười dòng."
+          },
+          {
+            frontTitle: "Quay clip không biết nói gì",
+            frontText: "Mở camera lên bị khựng, quên quay máy móc hoặc quên đọc số.",
+            backTitle: "Có sẵn kịch bản 60 đến 90 giây",
+            backText: "Đi đúng vòng: đầu xe, cabin, máy móc, lốp sát-xi, giấy tờ, chốt."
+          },
+          {
+            frontTitle: "Trả lời hỏi giá vội vàng",
+            frontText: "Chỉ quăng một con số làm cuộc trò chuyện dừng ngay lập tức.",
+            backTitle: "3 giọng trả lời linh hoạt",
+            backText: "Chọn giọng lịch sự, mời tới bãi uống nước, hoặc xin số Zalo."
+          },
+          {
+            frontTitle: "Quên nhắc xe mộc chưa dọn",
+            frontText: "Khách tới xem kỳ vọng xe bóng loáng như xe đã spa.",
+            backTitle: "Nói rõ để khách chủ động",
+            backText: "Tạo thiện cảm ngay từ đầu với những người mua xe sành sỏi."
+          }
+        ],
+        script: "Bước ba là soạn trọn bộ bốn nội dung bán hàng sẵn sàng copy dùng ngay. Thứ nhất là bài đăng Facebook giọng bình dân, thật thà, nêu rõ điểm mạnh và cam kết pháp lý. Thứ hai là bản siêu ngắn dưới mười dòng để thả vào nhóm Zalo cho khách dễ lướt. Thứ ba là kịch bản quay clip walkaround sáu mươi đến chín mươi giây quanh xe. Và thứ tư là bộ ba mẫu tin nhắn trả lời khi khách hỏi giá, từ lịch sự điềm đạm, thân thiện mời tới bãi uống nước, đến mẫu siêu ngắn xin số Zalo gửi video chi tiết."
+      },
+      {
+        id: 6,
+        tag: "🎬 BƯỚC 4 • VIDEO JSON STUDIO V88",
+        title: "06. Kịch Bản Video Chuẩn JSON — 6 Cảnh, 75 Giây",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <text x="190" y="34" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">TIMELINE CHUẨN STUDIO V88 • TỔNG 75 GIÂY</text>
+            <rect x="24" y="48" width="52" height="44" rx="8" fill="#0ea5e9"/>
+            <text x="50" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 1</text>
+            <text x="50" y="82" text-anchor="middle" fill="#e0f2fe" font-size="9.5">10s</text>
+            <rect x="80" y="48" width="56" height="44" rx="8" fill="#0284c7"/>
+            <text x="108" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 2</text>
+            <text x="108" y="82" text-anchor="middle" fill="#e0f2fe" font-size="9.5">15s</text>
+            <rect x="140" y="48" width="60" height="44" rx="8" fill="#f97316"/>
+            <text x="170" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 3</text>
+            <text x="170" y="82" text-anchor="middle" fill="#ffedd5" font-size="9.5">17s</text>
+            <rect x="204" y="48" width="56" height="44" rx="8" fill="#f59e0b"/>
+            <text x="232" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 4</text>
+            <text x="232" y="82" text-anchor="middle" fill="#fef3c7" font-size="9.5">15s</text>
+            <rect x="264" y="48" width="46" height="44" rx="8" fill="#10b981"/>
+            <text x="287" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 5</text>
+            <text x="287" y="82" text-anchor="middle" fill="#d1fae5" font-size="9.5">10s</text>
+            <rect x="314" y="48" width="42" height="44" rx="8" fill="#059669"/>
+            <text x="335" y="67" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Cảnh 6</text>
+            <text x="335" y="82" text-anchor="middle" fill="#d1fae5" font-size="9.5">8s</text>
+            <text x="190" y="114" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Mở đầu → Cabin → Máy móc → Lốp/Sát-xi → Giấy tờ → Chốt 0978.244.969</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Cấu trúc JSON hợp lệ:</strong> Máy và công cụ dựng video Studio V88 đọc thẳng được từng cảnh, không lỗi cú pháp.",
+          "<strong>Từng cảnh rõ ràng:</strong> Mỗi cảnh đều có thời lượng, gợi ý góc quay thật tại bãi, lời thoại tự nhiên và phụ đề ngắn.",
+          "<strong>An toàn thương hiệu:</strong> Bật cờ khóa quy tắc <strong>chỉ dùng ảnh thật</strong> và <strong>không ghi giá trên ảnh/phụ đề</strong>."
+        ],
+        stateOld: "Quay ngẫu hứng khó cắt dựng",
+        bridgeVerb: "CẤU TRÚC HÓA",
+        stateNew: "JSON 6 cảnh nạp thẳng vào Studio",
+        flipCards: [
+          {
+            frontTitle: "Quay dài lê thê 4-5 phút",
+            frontText: "Khách lướt TikTok, Reels hay Zalo thường bỏ qua video quá dài.",
+            backTitle: "Chuẩn vàng 75 giây cuốn hút",
+            backText: "Đủ mọi chi tiết khách quan tâm mà vẫn gọn nhẹ dễ xem hết."
+          },
+          {
+            frontTitle: "Chỉ ghi chữ, thiếu góc quay",
+            frontText: "Người cầm điện thoại quay không biết đứng xa hay gần.",
+            backTitle: "Gợi ý góc quay từng cảnh",
+            backText: "Từ góc 3/4 đầu xe, cận khoang máy đến lia dọc sát-xi."
+          },
+          {
+            frontTitle: "Phụ đề bị ghi giá tiền",
+            frontText: "Làm hỏng nguyên tắc bán hàng của Xuân Hoà xe đầu kéo.",
+            backTitle: "Phụ đề sạch, rõ pháp lý",
+            backText: "Nhấn mạnh xe công ty xuất hoá đơn, bao rút hồ sơ gốc."
+          },
+          {
+            frontTitle: "Định dạng khó tái sử dụng",
+            frontText: "Văn bản thường khó đưa vào công cụ tự động tạo video.",
+            backTitle: "JSON UTF-8 chuẩn máy đọc",
+            backText: "Nạp nhanh vào Studio V88 hoặc workflow dựng clip AI."
+          }
+        ],
+        script: "Sang bước bốn, kịch bản quay clip sẽ được chuyển sang định dạng JSON chuẩn Studio V tám mươi tám để máy và công cụ dựng phim đọc hiểu ngay lập tức. Toàn bộ video được chia thành sáu phân cảnh mạch lạc với tổng thời lượng bảy mươi lăm giây, nằm gọn trong khung sáu mươi đến chín mươi giây. Mỗi cảnh đều có góc quay thật tại bãi, lời thoại tự nhiên, phụ đề ngắn gọn và tuyệt đối không ghi giá tiền lên hình hay phụ đề."
+      },
+      {
+        id: 7,
+        tag: "✅ BƯỚC 5 • KIỂM TRA & TỔNG KẾT",
+        title: "07. Mở Kiểm Tra Trình Duyệt & Xuất Báo Cáo",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+            <rect x="28" y="24" width="150" height="92" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="2.5"/>
+            <text x="103" y="48" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800">CHECKLIST ĐẠT</text>
+            <text x="44" y="68" fill="#065f46" font-size="10.5" font-weight="700">✓ UTF-8 chuẩn dấu</text>
+            <text x="44" y="84" fill="#065f46" font-size="10.5" font-weight="700">✓ JSON 6 cảnh / 75s</text>
+            <text x="44" y="100" fill="#065f46" font-size="10.5" font-weight="700">✓ Đúng SĐT &amp; địa chỉ</text>
+            <rect x="200" y="24" width="152" height="92" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <circle cx="276" cy="58" r="18" fill="#0284c7"/>
+            <path d="M268 58 L274 64 L285 52" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="276" y="92" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">Mở index.html kiểm tra</text>
+            <text x="276" y="106" text-anchor="middle" fill="#0369a1" font-size="10">tom_tat_hoan_thanh.txt</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Kiểm tra trực quan:</strong> Tự động mở <strong>index.html</strong> trên trình duyệt mặc định để soát bố cục máy tính, điện thoại và nút Gọi/Zalo.",
+          "<strong>Kiểm tra kỹ thuật:</strong> Xác minh JSON hợp lệ, tổng thời lượng 75 giây, đúng bảng mã UTF-8 và không thiếu thông tin thương hiệu.",
+          "<strong>Xuất báo cáo gọn:</strong> Lưu <strong>tom_tat_hoan_thanh.txt</strong> liệt kê rõ từng tệp, dung lượng và xác nhận hoàn tất."
+        ],
+        stateOld: "Xuất xong không kiểm lại",
+        bridgeVerb: "NGHIỆM THU",
+        stateNew: "Đảm bảo 100% không lỗi trước khi gửi",
+        flipCards: [
+          {
+            frontTitle: "Gửi khách mới phát hiện lỗi",
+            frontText: "Bấm nút gọi không ăn hoặc sai số điện thoại làm mất uy tín.",
+            backTitle: "Kiểm tra trước khi gửi Zalo",
+            backText: "Mở trực tiếp trên trình duyệt để soát từng nút và từng dòng chữ."
+          },
+          {
+            frontTitle: "Không rõ file đã tạo đủ chưa",
+            frontText: "Dễ bỏ sót một trong bốn tệp quan trọng khi vội đăng bài.",
+            backTitle: "Có báo cáo dung lượng rõ",
+            backText: "tom_tat_hoan_thanh.txt xác nhận đủ từng file và trạng thái đạt."
+          },
+          {
+            frontTitle: "Lo JSON sai dấu phẩy",
+            frontText: "Một lỗi nhỏ làm công cụ dựng video Studio V88 báo lỗi.",
+            backTitle: "Tự kiểm tra cú pháp JSON",
+            backText: "Chạy kiểm tra tự động để chắc chắn đúng 6 cảnh và đủ 75 giây."
+          },
+          {
+            frontTitle: "Quên rà quy tắc không ghi giá",
+            frontText: "Vô tình lọt giá vào phụ đề hoặc ghi chú trên ảnh.",
+            backTitle: "Chốt chặn chất lượng cuối",
+            backText: "Xác nhận sạch giá trước khi đưa toàn bộ bộ tệp vào sử dụng."
+          }
+        ],
+        script: "Bước năm là bước nghiệm thu chất lượng rất quan trọng. Hệ thống tự động mở tệp index chấm HTML trên trình duyệt mặc định để kiểm tra bố cục, nút gọi điện và nhắn Zalo. Song song đó, toàn bộ bốn tệp được kiểm tra bảng mã UTF tám, kiểm tra JSON hợp lệ đủ bảy mươi lăm giây và xác nhận đúng thông tin Xuân Hoà xe đầu kéo. Cuối cùng, một tệp tóm tắt hoàn thành chấm tê ích tê được lưu lại để anh em nhìn qua là biết mọi thứ đã sẵn sàng."
+      },
+      {
+        id: 8,
+        tag: "🚀 TỔNG KẾT • ÁP DỤNG NGAY",
+        title: "08. Sẵn Sàng Cho Mọi Chiếc Xe Mới Về Bãi!",
+        svg: `
+          <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="364" height="120" rx="18" fill="#ffffff" fill-opacity="0.8"/>
+            <circle cx="62" cy="64" r="24" fill="#f97316"/>
+            <text x="62" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">1</text>
+            <circle cx="126" cy="64" r="24" fill="#0ea5e9"/>
+            <text x="126" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">2</text>
+            <circle cx="190" cy="64" r="24" fill="#10b981"/>
+            <text x="190" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">3</text>
+            <circle cx="254" cy="64" r="24" fill="#f59e0b"/>
+            <text x="254" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">4</text>
+            <circle cx="318" cy="64" r="24" fill="#4f46e5"/>
+            <text x="318" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">5</text>
+            <path d="M86 64 L102 64 M150 64 L166 64 M214 64 L230 64 M278 64 L294 64" stroke="#94a3b8" stroke-width="3"/>
+            <text x="62" y="106" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Thông tin</text>
+            <text x="126" y="106" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Web Zalo</text>
+            <text x="190" y="106" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Bài &amp; Kịch bản</text>
+            <text x="254" y="106" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">JSON V88</text>
+            <text x="318" y="106" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Kiểm tra</text>
+          </svg>
+        `,
+        bullets: [
+          "<strong>Thói quen mới cực gọn:</strong> Mỗi khi xe mới cập bãi Mỹ Phước - Tân Vạn, chụp bộ ảnh thật sạch (không ghi giá), gửi 4 dòng thông tin cho AI.",
+          "<strong>Kết quả đồng nhất:</strong> Nhận ngay thư mục xe riêng với đủ 5 tệp chuẩn UTF-8 sẵn sàng đăng Facebook, gửi Zalo và dựng video.",
+          "<strong>Cam kết bền vững:</strong> Công nghệ lo tốc độ, còn <strong>Xuân Hoà xe đầu kéo</strong> luôn giữ chữ tín, nói thật và phục vụ tận tâm."
+        ],
+        stateOld: "Mỗi chiếc xe là một áp lực",
+        bridgeVerb: "LÀM CHỦ",
+        stateNew: "Hệ thống bán hàng nhẹ nhàng bền vững",
+        flipCards: [
+          {
+            frontTitle: "Lo không có thời gian làm bài",
+            frontText: "Bận tiếp khách ngoài bãi nên xe về mấy ngày vẫn chưa đăng kịp.",
+            backTitle: "Xe về bãi là lên sóng ngay",
+            backText: "Chỉ mất vài phút nhập thông tin là có đủ bộ gửi khách Zalo."
+          },
+          {
+            frontTitle: "Bị phụ thuộc nhiều người",
+            frontText: "Cần chờ người thiết kế web, người viết bài, người làm kịch bản.",
+            backTitle: "Một người vận hành gọn nhẹ",
+            backText: "Trợ lý Antigravity gom trọn 5 bước vào một quy trình đơn giản."
+          },
+          {
+            frontTitle: "Khách đến xem mất niềm tin",
+            frontText: "Do nội dung quảng cáo không sát với tình trạng thật ngoài bãi.",
+            backTitle: "Thật thà tạo khách quen lâu dài",
+            backText: "Xe sao nói vậy, giấy tờ rõ ràng, anh em mua một lần giới thiệu thêm."
+          },
+          {
+            frontTitle: "Để kiến thức nằm yên",
+            frontText: "Xem xong bài giảng rồi lại quay về cách làm thủ công cũ.",
+            backTitle: "Thử ngay với chiếc xe tiếp theo",
+            backText: "Bấm nút chép mẫu lệnh bên dưới và chạy thử ngay hôm nay."
+          }
+        ],
+        script: "Vậy là chúng ta đã lật hết tám trang của cuốn sách tự động hóa bán hàng xe đầu kéo cùng Google Antigravity. Quy trình chỉ gói gọn trong năm bước: lưu thông tin gốc, tạo web gửi Zalo, soạn bộ nội dung bán xe, xuất kịch bản video JSON chuẩn Studio V tám mươi tám và kiểm tra tổng kết. Công nghệ giúp mình làm nhanh hơn và gọn hơn, còn sự thật thà, rõ ràng giấy tờ mới là thứ giữ khách bền lâu. Chúc Xuân Hoà xe đầu kéo luôn đắt hàng và chốt xe thật nhẹ nhàng."
+      }
+    ];
+
+    // State
+    let currentIndex = 0;
+    let isAnimating = false;
+    let sfxEnabled = true;
+    let musicEnabled = false;
+    let autoPlayMode = false;
+    let speechRate = 0.94;
+    let selectedVoiceName = "";
+    let voices = [];
+
+    // Teleprompter & Mid-Sentence Resume State
+    let currentSentences = [];
+    let currentSentenceIdx = 0;
+    let isSpeaking = false;
+    let resumeCharOffset = 0;
+
+    // Web Audio API (432Hz warm ambient pad + page-turn swoosh + card chime)
+    let audioCtx = null;
+    let musicNodes = [];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPageTurnSfx() {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const dur = 0.24;
+      const bufferSize = Math.floor(ctx.sampleRate * dur);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = Math.sin((i / bufferSize) * Math.PI);
+        data[i] = (Math.random() * 2 - 1) * env * 0.16;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(900, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + dur);
+      filter.Q.value = 1.6;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function playCardFlipSfx() {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(792, ctx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.19);
+    }
+
+    function toggleMusic432() {
+      const btn = document.getElementById("btnMusic");
+      if (musicEnabled) {
+        musicNodes.forEach(n => {
+          try { if (n.stop) n.stop(); } catch (_) {}
+          try { n.disconnect(); } catch (_) {}
+        });
+        musicNodes = [];
+        musicEnabled = false;
+        btn.classList.remove("active");
+        btn.textContent = "🎵 Nhạc 432Hz: Tắt";
+        return;
+      }
+
+      const ctx = ensureAudioCtx();
+      if (!ctx) {
+        showToast("Trình duyệt không hỗ trợ tạo nhạc 432Hz.");
+        return;
+      }
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(0.045, ctx.currentTime + 1.2);
+      master.connect(ctx.destination);
+
+      // Gentle warm harmonic chord tuned around A=432Hz (216Hz, 272.14Hz, 323.63Hz)
+      const freqs = [216, 272.14, 323.63];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const g = ctx.createGain();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.value = f;
+        g.gain.value = idx === 0 ? 0.55 : 0.2;
+        lfo.frequency.value = 0.08 + idx * 0.03;
+        lfoGain.gain.value = 0.04;
+        lfo.connect(lfoGain);
+        lfoGain.connect(g.gain);
+        osc.connect(g);
+        g.connect(master);
+        osc.start();
+        lfo.start();
+        musicNodes.push(osc, lfo, lfoGain, g);
+      });
+      musicNodes.push(master);
+      musicEnabled = true;
+      btn.classList.add("active");
+      btn.textContent = "🎵 Nhạc 432Hz: Bật";
+      showToast("Đã bật nhạc nền ấm 432Hz dịu nhẹ.");
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Vietnamese voice ranking for warm & natural narration
+    function scoreVoice(v) {
+      const name = (v.name || "").toLowerCase();
+      const lang = (v.lang || "").toLowerCase();
+      let s = 0;
+      if (lang.startsWith("vi")) s += 100;
+      if (name.includes("hoaimy")) s += 45;
+      if (name.includes("natural")) s += 35;
+      if (name.includes("online")) s += 20;
+      if (name.includes("namminh")) s += 32;
+      if (name.includes("google") && lang.startsWith("vi")) s += 28;
+      if (name.includes("vietnamese") || name.includes("tiếng việt")) s += 25;
+      return s;
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      if (!all.length) return;
+      voices = [...all].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      const select = document.getElementById("voiceSelect");
+      const prev = selectedVoiceName;
+      select.innerHTML = "";
+      voices.slice(0, 18).forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        const isVi = (v.lang || "").toLowerCase().startsWith("vi");
+        opt.textContent = (isVi ? "🇻🇳 " : "") + v.name.replace("Microsoft ", "").replace(" Online (Natural)", " ★");
+        select.appendChild(opt);
+      });
+      if (prev && voices.some(v => v.name === prev)) {
+        select.value = prev;
+      } else {
+        select.value = voices[0].name;
+        selectedVoiceName = voices[0].name;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function splitSentences(text) {
+      const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+      return parts.map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderTeleprompter(script, activeIdx = -1) {
+      currentSentences = splitSentences(script);
+      const wrap = document.getElementById("teleText");
+      wrap.innerHTML = currentSentences.map((s, idx) =>
+        `<span class="tele-sentence ${idx === activeIdx ? "active" : ""}" data-sidx="${idx}">${s}</span>`
+      ).join(" ");
+    }
+
+    function updateTeleHighlight(idx) {
+      const spans = document.querySelectorAll(".tele-sentence");
+      spans.forEach((sp, i) => sp.classList.toggle("active", i === idx));
+    }
+
+    function setSpeakingUI(active) {
+      isSpeaking = active;
+      const btn = document.getElementById("btnSpeak");
+      const dot = document.getElementById("teleDot");
+      const status = document.getElementById("teleStatus");
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "⏸ Tạm dừng đọc" : "🎙️ Đọc trang này";
+      dot.classList.toggle("speaking", active);
+      status.textContent = active
+        ? "Đang đọc truyền cảm... (đổi tốc độ hoặc giọng đọc sẽ tiếp tục ngay tại câu đang đọc)"
+        : "Lời giảng Teleprompter (bấm Space hoặc nút Đọc trang này)";
+    }
+
+    function stopSpeech(resetOffset = true) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setSpeakingUI(false);
+      if (resetOffset) {
+        currentSentenceIdx = 0;
+        resumeCharOffset = 0;
+        updateTeleHighlight(-1);
+      }
+    }
+
+    function speakFrom(sentenceIdx, charOffset = 0) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt này chưa hỗ trợ đọc giọng nói.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+
+      if (sentenceIdx >= currentSentences.length) {
+        setSpeakingUI(false);
+        updateTeleHighlight(-1);
+        currentSentenceIdx = 0;
+        resumeCharOffset = 0;
+        if (autoPlayMode) {
+          if (currentIndex < SLIDES.length - 1) {
+            goToSlide(currentIndex + 1, "next", true);
+          } else {
+            autoPlayMode = false;
+            document.getElementById("btnAutoPlay").classList.remove("active");
+            document.getElementById("btnAutoPlay").textContent = "▶ Tự đọc & lật";
+            showToast("Đã đọc xong toàn bộ sách lật 4D!");
+          }
+        }
+        return;
+      }
+
+      currentSentenceIdx = sentenceIdx;
+      const raw = currentSentences[sentenceIdx];
+      const textChunk = charOffset > 0 && charOffset < raw.length - 3 ? raw.slice(charOffset) : raw;
+      const utter = new SpeechSynthesisUtterance(textChunk);
+      utter.lang = "vi-VN";
+      utter.rate = speechRate;
+      utter.pitch = 1.02; // slightly warm natural inflection
+      const vObj = voices.find(v => v.name === selectedVoiceName);
+      if (vObj) utter.voice = vObj;
+
+      utter.onstart = () => {
+        setSpeakingUI(true);
+        updateTeleHighlight(sentenceIdx);
+      };
+      utter.onboundary = (e) => {
+        if (typeof e.charIndex === "number") {
+          resumeCharOffset = charOffset + e.charIndex;
+        }
+      };
+      utter.onend = () => {
+        if (!isSpeaking) return;
+        resumeCharOffset = 0;
+        speakFrom(sentenceIdx + 1, 0);
+      };
+      utter.onerror = () => {
+        setSpeakingUI(false);
+      };
+
+      setSpeakingUI(true);
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Render slide
+    function renderSlide(idx) {
+      const s = SLIDES[idx];
+      document.getElementById("slideTag").textContent = s.tag;
+      document.getElementById("slideTitle").textContent = s.title;
+      document.getElementById("visualBox").innerHTML = s.svg;
+      document.getElementById("bulletsList").innerHTML = s.bullets.map(b => `<li>${b}</li>`).join("");
+      document.getElementById("stateOld").textContent = s.stateOld;
+      document.getElementById("bridgeVerb").textContent = s.bridgeVerb;
+      document.getElementById("stateNew").textContent = s.stateNew;
+
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+      s.flipCards.forEach((c, i) => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Thẻ ${i + 1}: ${c.frontTitle}`);
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <span class="face-badge">⚠ Góc nhìn cũ • Thẻ ${i + 1}</span>
+                <div class="face-title">${c.frontTitle}</div>
+                <div class="face-text">${c.frontText}</div>
+              </div>
+              <div class="face-hint">Chạm để lật xem giải pháp ↻</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <span class="face-badge">✨ Chuyển hóa mới • Thẻ ${i + 1}</span>
+                <div class="face-title">${c.backTitle}</div>
+                <div class="face-text">${c.backText}</div>
+              </div>
+              <div class="face-hint">Chạm để lật lại ↺</div>
+            </div>
+          </div>
+        `;
+        const flipHandler = () => {
+          card.classList.toggle("flipped");
+          playCardFlipSfx();
+        };
+        card.addEventListener("click", flipHandler);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            flipHandler();
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById("quickActionBox").classList.toggle("hidden", idx !== SLIDES.length - 1);
+      document.getElementById("pageCounter").textContent = `Trang ${idx + 1} / ${SLIDES.length}`;
+      document.getElementById("progressFill").style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === SLIDES.length - 1;
+      document.getElementById("btnFlipAll").textContent = "Lật cả 4 thẻ";
+
+      renderTeleprompter(s.script, -1);
+
+      // Update dots
+      document.querySelectorAll(".dot-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    }
+
+    function goToSlide(targetIdx, direction, keepSpeaking = false) {
+      if (isAnimating || targetIdx < 0 || targetIdx >= SLIDES.length || targetIdx === currentIndex) return;
+      isAnimating = true;
+
+      if (!keepSpeaking) {
+        stopSpeech(true);
+      } else {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        currentSentenceIdx = 0;
+        resumeCharOffset = 0;
+      }
+
+      const dir = direction || (targetIdx > currentIndex ? "next" : "prev");
+      const leaf = document.getElementById("turnLeaf");
+      const page = document.getElementById("bookPage");
+
+      playPageTurnSfx();
+      leaf.classList.remove("flip-next", "flip-prev");
+      void leaf.offsetWidth;
+      leaf.classList.add(dir === "next" ? "flip-next" : "flip-prev");
+
+      setTimeout(() => {
+        currentIndex = targetIdx;
+        renderSlide(currentIndex);
+        page.classList.remove("enter-next", "enter-prev");
+        void page.offsetWidth;
+        page.classList.add(dir === "next" ? "enter-next" : "enter-prev");
+      }, 210);
+
+      setTimeout(() => {
+        leaf.classList.remove("flip-next", "flip-prev");
+        isAnimating = false;
+        if (keepSpeaking) {
+          speakFrom(0, 0);
+        }
+      }, 740);
+    }
+
+    // Build page dots
+    const dotsWrap = document.getElementById("pageDots");
+    SLIDES.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot-btn" + (idx === 0 ? " active" : "");
+      b.textContent = idx + 1;
+      b.title = `Mở trang ${idx + 1}`;
+      b.addEventListener("click", () => goToSlide(idx));
+      dotsWrap.appendChild(b);
+    });
+
+    // Controls
+    document.getElementById("btnPrev").addEventListener("click", () => goToSlide(currentIndex - 1, "prev"));
+    document.getElementById("btnNext").addEventListener("click", () => goToSlide(currentIndex + 1, "next"));
+
+    document.getElementById("btnFlipAll").addEventListener("click", () => {
+      const cards = Array.from(document.querySelectorAll(".flip-card"));
+      const allFlipped = cards.every(c => c.classList.contains("flipped"));
+      cards.forEach((c, idx) => {
+        setTimeout(() => {
+          c.classList.toggle("flipped", !allFlipped);
+          if (idx === 0) playCardFlipSfx();
+        }, idx * 75);
+      });
+      document.getElementById("btnFlipAll").textContent = allFlipped ? "Lật cả 4 thẻ" : "Úp cả 4 thẻ";
+    });
+
+    document.getElementById("btnSpeak").addEventListener("click", () => {
+      if (isSpeaking) {
+        autoPlayMode = false;
+        document.getElementById("btnAutoPlay").classList.remove("active");
+        document.getElementById("btnAutoPlay").textContent = "▶ Tự đọc & lật";
+        stopSpeech(false);
+      } else {
+        speakFrom(currentSentenceIdx, resumeCharOffset);
+      }
+    });
+
+    document.getElementById("btnAutoPlay").addEventListener("click", () => {
+      autoPlayMode = !autoPlayMode;
+      const btn = document.getElementById("btnAutoPlay");
+      btn.classList.toggle("active", autoPlayMode);
+      btn.textContent = autoPlayMode ? "⏹ Dừng tự đọc" : "▶ Tự đọc & lật";
+      if (autoPlayMode) {
+        speakFrom(currentSentenceIdx, resumeCharOffset);
+      } else {
+        stopSpeech(true);
+      }
+    });
+
+    document.getElementById("btnMusic").addEventListener("click", toggleMusic432);
+
+    document.getElementById("btnSfx").addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById("btnSfx");
+      btn.classList.toggle("active", sfxEnabled);
+      btn.textContent = sfxEnabled ? "🔔 SFX: Bật" : "🔕 SFX: Tắt";
+      if (sfxEnabled) playCardFlipSfx();
+    });
+    document.getElementById("btnSfx").classList.add("active");
+
+    document.getElementById("voiceSelect").addEventListener("change", (e) => {
+      selectedVoiceName = e.target.value;
+      if (isSpeaking) {
+        speakFrom(currentSentenceIdx, resumeCharOffset);
+      }
+    });
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speechRate = parseFloat(btn.dataset.rate);
+        if (isSpeaking) {
+          speakFrom(currentSentenceIdx, resumeCharOffset); // Mid-Sentence Resume!
+        } else {
+          showToast(`Đã chọn tốc độ đọc: ${btn.textContent}`);
+        }
+      });
+    });
+
+    document.getElementById("btnCopyTemplate").addEventListener("click", async () => {
+      const sample = [
+        "Tên xe / Loại xe: [ĐIỀN TÊN XE]",
+        "Đời xe / Năm sản xuất: [ĐIỀN ĐỜI XE]",
+        "Tình trạng thực tế tại bãi: [ĐIỀN TÌNH TRẠNG THẬT, VD: Máy zin, cabin đẹp, xe mộc nguyên bãi chưa dọn]",
+        "Giấy tờ / Pháp lý: Xe công ty xuất hoá đơn, bao rút hồ sơ gốc",
+        "Thư mục ảnh thật (nếu có): [ĐIỀN ĐƯỜNG DẪN ẢNH]"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(sample);
+        showToast("Đã chép mẫu điền thông tin xe mới!");
+      } catch (_) {
+        showToast("Hãy bôi đen và sao chép trong file thong_tin_xe_goc.txt.");
+      }
+    });
+
+    // Click sentence in Teleprompter to jump narration there
+    document.getElementById("teleText").addEventListener("click", (e) => {
+      const sp = e.target.closest(".tele-sentence");
+      if (!sp) return;
+      const idx = parseInt(sp.dataset.sidx, 10);
+      if (!Number.isNaN(idx)) {
+        resumeCharOffset = 0;
+        speakFrom(idx, 0);
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight") goToSlide(currentIndex + 1, "next");
+      else if (e.key === "ArrowLeft") goToSlide(currentIndex - 1, "prev");
+      else if (e.key === " " && e.target === document.body) {
+        e.preventDefault();
+        document.getElementById("btnSpeak").click();
+      }
+    });
+
+    // Touch swipe for mobile/tablet
+    let touchStartX = 0;
+    document.getElementById("bookStage").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById("bookStage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) goToSlide(currentIndex + 1, "next");
+        else goToSlide(currentIndex - 1, "prev");
+      }
+    }, { passive: true });
+
+    // Subtle 4D tilt following mouse gently on desktop
+    const shell = document.getElementById("bookShell");
+    document.getElementById("bookStage").addEventListener("mousemove", (e) => {
+      if (window.innerWidth < 900 || isAnimating) return;
+      const rect = shell.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      shell.style.transform = `rotateY(${x * 2.2}deg) rotateX(${-y * 1.4}deg)`;
+    });
+    document.getElementById("bookStage").addEventListener("mouseleave", () => {
+      shell.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // Initial render
+    renderSlide(0);
+  </script>
+</body>
+</html>
